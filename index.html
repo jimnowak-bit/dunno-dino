@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUNNO DINO & The Brothers of AWESOME</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --dino-green: #4ecb47;
+    --dino-dark: #2a7a26;
+    --dino-yellow: #ffe135;
+    --dino-orange: #ff8c00;
+    --dino-red: #ff4136;
+    --dino-blue: #00aaff;
+    --dino-purple: #bf00ff;
+    --bg-dark: #1a1a2e;
+    --bg-mid: #16213e;
+    --text-light: #f0f8ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Animated starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 10% 20%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, white 0%, transparent 100%),
+      radial-gradient(2px 2px at 50% 10%, #ffe135 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, white 0%, transparent 100%),
+      radial-gradient(2px 2px at 85% 15%, #ffe135 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 75%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 35%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 55%, white 0%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ===== TITLE SCREEN ===== */
+  #title-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .giant-dino {
+    font-size: clamp(80px, 20vw, 180px);
+    animation: dinoFloat 2s ease-in-out infinite, dinoWiggle 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(78,203,71,0.7));
+    display: block;
+    line-height: 1;
+  }
+
+  @keyframes dinoFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  @keyframes dinoWiggle {
+    0%, 90%, 100% { transform: translateY(0) rotate(-3deg); }
+    92% { transform: translateY(0) rotate(-8deg); }
+    94% { transform: translateY(0) rotate(5deg); }
+    96% { transform: translateY(0) rotate(-5deg); }
+    98% { transform: translateY(0) rotate(3deg); }
+  }
+
+  .main-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(40px, 12vw, 96px);
+    background: linear-gradient(135deg, var(--dino-green), var(--dino-yellow), var(--dino-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1.1;
+    filter: drop-shadow(0 4px 20px rgba(78,203,71,0.5));
+    animation: titlePulse 3s ease-in-out infinite;
+  }
+
+  @keyframes titlePulse {
+    0%, 100% { filter: drop-shadow(0 4px 20px rgba(78,203,71,0.5)); }
+    50% { filter: drop-shadow(0 4px 40px rgba(255,225,53,0.8)); }
+  }
+
+  .subtitle {
+    font-size: clamp(18px, 5vw, 32px);
+    color: var(--dino-blue);
+    margin: 10px 0 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    animation: subtitleGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes subtitleGlow {
+    from { text-shadow: 0 0 10px rgba(0,170,255,0.5); }
+    to { text-shadow: 0 0 30px rgba(0,170,255,1); }
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(22px, 6vw, 40px);
+    padding: 16px 44px;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 1px;
+  }
+
+  .btn:active { transform: scale(0.95) translateY(4px); }
+
+  .btn-go {
+    background: linear-gradient(135deg, var(--dino-green), #27c74a);
+    color: #fff;
+    box-shadow: 0 8px 0 var(--dino-dark), 0 12px 30px rgba(78,203,71,0.4);
+    animation: btnBounce 1.5s ease-in-out infinite;
+  }
+
+  .btn-go:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0 var(--dino-dark), 0 20px 40px rgba(78,203,71,0.6);
+  }
+
+  @keyframes btnBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--dino-orange), #ff6600);
+    color: #fff;
+    box-shadow: 0 6px 0 #cc4400, 0 10px 25px rgba(255,140,0,0.4);
+    margin-top: 20px;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #cc4400, 0 15px 35px rgba(255,140,0,0.6);
+  }
+
+  .btn-choice {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(18px, 4vw, 26px);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin: 8px;
+    display: inline-block;
+  }
+
+  .btn-choice:active { transform: scale(0.93); }
+
+  /* ===== STORY PAGES ===== */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px 40px;
+    max-width: 820px;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .page.active {
+    display: flex;
+    animation: pageIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: scale(0.85) rotate(-2deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .scene-emoji {
+    font-size: clamp(60px, 18vw, 140px);
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+    animation: sceneFloat 3s ease-in-out infinite;
+    line-height: 1.2;
+  }
+
+  @keyframes sceneFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .speech-bubble {
+    background: rgba(255,255,255,0.12);
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 24px 30px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 10px solid transparent;
+    border-top-color: rgba(255,255,255,0.3);
+  }
+
+  .speaker-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(14px, 3.5vw, 22px);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .story-text {
+    font-size: clamp(16px, 4vw, 22px);
+    line-height: 1.6;
+    font-weight: 700;
+  }
+
+  .story-text .highlight {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2em;
+  }
+
+  .page-num {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 10px;
+  }
+
+  /* Speaker colors */
+  .dunno { color: var(--dino-green); }
+  .tommy { color: #50c878; }
+  .tony { color: #ffd700; }
+  .narrator { color: var(--dino-blue); font-style: italic; }
+  .cameron { color: var(--dino-orange); }
+  .adrian { color: #ff69b4; }
+  .alexa { color: #aaaaff; }
+
+  /* ===== SPECIAL SCENES ===== */
+  .race-track {
+    width: 100%;
+    max-width: 600px;
+    height: 80px;
+    background: linear-gradient(135deg, #2d5a27, #4a8c3f);
+    border-radius: 40px;
+    border: 4px solid var(--dino-yellow);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4), inset 0 2px 10px rgba(0,0,0,0.3);
+  }
+
+  .race-track::before {
+    content: 'START🏁';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--dino-yellow);
+  }
+
+  .race-track::after {
+    content: '🏆FINISH';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--dino-yellow);
+  }
+
+  .racer {
+    position: absolute;
+    font-size: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .racer.fast {
+    animation: raceFast 3s ease-in forwards;
+  }
+
+  .racer.slow {
+    animation: raceSlow 3s ease-out forwards;
+    animation-delay: 0.3s;
+  }
+
+  @keyframes raceFast {
+    0% { left: 8%; }
+    60% { left: 75%; }
+    70% { left: 68%; }
+    80% { left: 55%; opacity: 0.4; }
+    100% { left: 30%; opacity: 0; }
+  }
+
+  @keyframes raceSlow {
+    0% { left: 5%; }
+    100% { left: 82%; }
+  }
+
+  .construction-banner {
+    background: linear-gradient(135deg, var(--dino-yellow), var(--dino-orange));
+    padding: 12px 28px;
+    border-radius: 16px;
+    color: #111;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(16px, 4vw, 24px);
+    box-shadow: 0 4px 20px rgba(255,140,0,0.4);
+    transform: rotate(-1deg);
+  }
+
+  /* ===== GAME TEASER ===== */
+  .game-preview {
+    background: rgba(78,203,71,0.15);
+    border: 3px dashed var(--dino-green);
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 660px;
+    width: 100%;
+  }
+
+  .game-preview-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(22px, 6vw, 36px);
+    color: var(--dino-yellow);
+    margin-bottom: 12px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-box {
+    background: rgba(0,170,255,0.12);
+    border: 3px solid var(--dino-blue);
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .choice-a { background: linear-gradient(135deg, #4ecb47, #27c74a); color: white; box-shadow: 0 5px 0 #1a8a20; }
+  .choice-b { background: linear-gradient(135deg, #00aaff, #0077cc); color: white; box-shadow: 0 5px 0 #005599; }
+  .choice-c { background: linear-gradient(135deg, #ff8c00, #e67000); color: white; box-shadow: 0 5px 0 #aa4400; }
+  .choice-d { background: linear-gradient(135deg, #bf00ff, #8800bb); color: white; box-shadow: 0 5px 0 #660088; }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 16px;
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 700;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== FIREWORKS for ending ===== */
+  .firework {
+    position: fixed;
+    pointer-events: none;
+    font-size: 40px;
+    animation: fireworkFly 1.5s ease-out forwards;
+    z-index: 100;
+  }
+
+  @keyframes fireworkFly {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(2); }
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--dino-green), var(--dino-yellow), var(--dino-orange));
+    transition: width 0.5s ease;
+    z-index: 999;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 10px rgba(78,203,71,0.7);
+  }
+
+  /* ===== COINS/SCORE ===== */
+  .score-badge {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,225,53,0.2);
+    border: 2px solid var(--dino-yellow);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--dino-yellow);
+    backdrop-filter: blur(10px);
+    z-index: 998;
+    box-shadow: 0 0 20px rgba(255,225,53,0.3);
+  }
+
+  /* ===== FINAL CALL TO ACTION ===== */
+  .final-mission {
+    background: linear-gradient(135deg, rgba(78,203,71,0.2), rgba(255,225,53,0.15));
+    border: 4px solid var(--dino-yellow);
+    border-radius: 28px;
+    padding: 28px;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(255,225,53,0.3);
+  }
+
+  .mission-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(26px, 7vw, 46px);
+    color: var(--dino-yellow);
+    text-shadow: 0 0 20px rgba(255,225,53,0.8);
+    margin-bottom: 16px;
+  }
+
+  .mission-item {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 700;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background: var(--dino-green);
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+    margin-left: 3px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Sound toggle */
+  .sound-btn {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .sound-btn:hover { transform: scale(1.2); }
+
+  /* Confetti particles */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 101;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  @media (max-width: 480px) {
+    .race-track { height: 60px; }
+    .racer { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+<div class="score-badge" id="scoreBadge">⭐ 0</div>
+
+<!-- ===== TITLE SCREEN ===== -->
+<div id="title-screen" class="page active">
+  <span class="giant-dino">🦕</span>
+  <h1 class="main-title">DUNNO DINO</h1>
+  <p class="subtitle">& THE BROTHERS OF AWESOME</p>
+  <div class="speech-bubble" style="margin: 10px 0 20px;">
+    <p class="speaker-name dunno">🦕 DUNNO DINO says:</p>
+    <p class="story-text">Hey! Don't touch that button yet!<br>...Okay FINE, go ahead. 😏</p>
+  </div>
+  <button class="btn btn-go" onclick="goToPage(1)">🦕 LET'S GO!</button>
+</div>
+
+<!-- ===== PAGE 1: MEET DUNNO ===== -->
+<div id="page-1" class="page">
+  <span class="scene-emoji">🦕💭❓</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR (that's a fancy word for storyteller):</p>
+    <p class="story-text">
+      Once upon a time — like, <span class="highlight" style="color:var(--dino-yellow)">last Tuesday</span> — 
+      there lived a dinosaur named <span class="highlight dunno">DUNNO DINO</span>.<br><br>
+      He got his name because whenever anyone asked him something, he'd say...
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color: var(--dino-green); margin-top: 0;">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text" style="font-size:clamp(24px,7vw,48px); color:var(--dino-green);">"I dunno! 🤷‍♂️"</p>
+  </div>
+  <div class="speech-bubble" style="border-color: var(--dino-blue);">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">But here's the cool part — <span class="highlight" style="color:var(--dino-blue)">Dunno didn't just STAY not-knowing.</span><br>He figured stuff out! That made him the most interesting dino in the whole Jurassic neighborhood.</p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(2)">NEXT ➡️</button>
+</div>
+
+<!-- ===== PAGE 2: TOMMY THE TURTLE INTRO ===== -->
+<div id="page-2" class="page">
+  <span class="scene-emoji">🐢🏁🏆</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      Now — you might be wondering: <em style="color:var(--dino-yellow)">"What does a turtle have to do with a dinosaur?"</em><br><br>
+      GREAT QUESTION. Dunno's family was best friends with a turtle family.<br>
+      And not just ANY turtle family.<br><br>
+      The family of <span class="highlight" style="color:#50c878; font-size:1.3em;">TOMMY THE TURTLE</span> 🐢<br>
+      The MOST FAMOUS turtle in the whole history of turtle racing!
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(3)">TELL ME MORE! ➡️</button>
+</div>
+
+<!-- ===== PAGE 3: THE RACE ===== -->
+<div id="page-3" class="page">
+  <span class="scene-emoji" style="font-size:clamp(40px,12vw,80px)">🐰💨 vs 🐢</span>
+  
+  <div id="raceContainer" class="race-track">
+    <div class="racer" id="rabbit" style="left:8%">🐰</div>
+    <div class="racer" id="turtle" style="left:5%">🐢</div>
+  </div>
+
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      See, everybody LAUGHED at Tommy.<br>
+      The rabbit zoomed out front! The fox was fast! Even the squirrel beat him!<br><br>
+      But Tommy had one rule:
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:#50c878; background:rgba(80,200,120,0.15);">
+    <p class="speaker-name tommy">🐢 TOMMY THE TURTLE:</p>
+    <p class="story-text" style="color:#50c878; font-size:clamp(18px,5vw,30px);">
+      "I don't care about being FIRST.<br>
+      I care about <span class="highlight" style="color:var(--dino-yellow)">FINISHING.</span>"
+    </p>
+  </div>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      ...And then, one by one, the fast ones fell asleep, gave up, got distracted by pizza...<br>
+      And Tommy? <span class="highlight" style="color:var(--dino-green)">Tommy kept going. 🐢</span>
+    </p>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+    <button class="btn btn-next" id="raceBtn" onclick="startRace()">🏁 START THE RACE!</button>
+    <button class="btn btn-next" id="skipRaceBtn" style="display:none; background:rgba(255,255,255,0.15); box-shadow:0 4px 0 rgba(0,0,0,0.3); font-size:clamp(16px,4vw,24px);" onclick="goToPage(4)">⏭️ Skip to next</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: TONY THE TURTLE ===== -->
+<div id="page-4" class="page">
+  <span class="scene-emoji">🐢🏗️🏢</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      Tommy taught his lesson to his son <span class="highlight" style="color:#ffd700">TONY THE TURTLE</span>.<br><br>
+      Tony didn't race. Tony... <em>built things.</em><br><br>
+      He started a construction company! 🏗️<br><br>
+      Was he the fastest builder? <span style="color:var(--dino-red); font-size:1.3em; font-weight:900">NOPE.</span><br>
+      Did he FINISH every single thing he started? <span style="color:var(--dino-green); font-size:1.3em; font-weight:900">YEP!</span>
+    </p>
+  </div>
+  <div class="construction-banner">
+    🐢 TONY'S CONSTRUCTION CO. 🏗️<br>
+    <span style="font-size:0.7em">"We're slow but we SHOW UP — every time!"</span>
+  </div>
+  <div class="speech-bubble" style="border-color:#ffd700; background:rgba(255,215,0,0.1);">
+    <p class="speaker-name tony">🐢 TONY THE TURTLE (now super rich & successful):</p>
+    <p class="story-text" style="color:#ffd700;">
+      "Dad always said: a job <em>started</em> is just a wish.<br>
+      A job <span class="highlight">FINISHED</span>... that's a building. 🏢"
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(5)">COOL! WHAT ABOUT DUNNO? ➡️</button>
+</div>
+
+<!-- ===== PAGE 5: DUNNO MEETS AI ===== -->
+<div id="page-5" class="page">
+  <span class="scene-emoji">🦕💻✨</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      So Dunno Dino watched Tony the Turtle build buildings and thought:<br><br>
+      <span class="highlight dunno">"I wanna build something too... but I dunno HOW."</span><br><br>
+      And then! One day! He found something AMAZING.<br>
+      Something like Alexa — but it could do WAY more than answer questions and play music.
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-blue); background:rgba(0,170,255,0.1);">
+    <p class="speaker-name alexa" style="color:#aaaaff;">🤖 THE AI HELPER:</p>
+    <p class="story-text" style="color:#ccccff;">
+      "Hi Dunno! I can help you build GAMES.<br>
+      Stories! Art! Almost ANYTHING!<br>
+      What do you wanna make?"
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-green);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">"I dunno yet... but I'll figure it out! 😁"</p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(6)">WHAT DID HE BUILD?! ➡️</button>
+</div>
+
+<!-- ===== PAGE 6: DUNNO'S FIRST GAME ===== -->
+<div id="page-6" class="page">
+  <span class="scene-emoji">🦕🎮🎉</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      Dunno told the AI: <span class="highlight dunno">"Make me a game about dinosaurs!"</span><br><br>
+      Was his first game perfect? <span style="color:var(--dino-red); font-weight:900">Nope.</span><br>
+      Was it kinda wonky and had a T-Rex that danced sideways? <span style="color:var(--dino-green); font-weight:900">Yes.</span><br>
+      Did he FINISH it and then make it BETTER? 
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-green); background:rgba(78,203,71,0.15);">
+    <p class="story-text" style="font-size:clamp(28px,8vw,54px);">
+      🐢 <span style="color:var(--dino-green)">JUST LIKE TOMMY TAUGHT HIM!</span> 🐢
+    </p>
+  </div>
+  <div class="speech-bubble">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "And here's the SECRET — I didn't have to know everything.<br>
+      I just had to <span class="highlight" style="color:var(--dino-yellow)">start, and not stop.</span><br>
+      The AI helped me fill in the rest! 🤯"
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(7)">OKAY BUT WHO ARE CAMERON & ADRIAN? ➡️</button>
+</div>
+
+<!-- ===== PAGE 7: THE BROTHERS ARRIVE ===== -->
+<div id="page-7" class="page">
+  <span class="scene-emoji">👦🧒🦕</span>
+  <div class="speech-bubble">
+    <p class="speaker-name narrator">📖 THE NARRATOR:</p>
+    <p class="story-text">
+      One afternoon, two brothers showed up at Dunno's cave.<br>
+      <span class="highlight" style="color:var(--dino-orange)">Cameron</span> — age 8, dinosaur expert,<br> 
+      probably knows more dino names than his teacher.<br><br>
+      And <span class="highlight" style="color:#ff69b4">Adrian</span> — age 4, Cameron's little bro,<br> 
+      who could PROBABLY eat more dino chicken nuggets than Cameron.<br>
+      (This is still being investigated. 🍗)
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-orange); background:rgba(255,140,0,0.1);">
+    <p class="speaker-name cameron">👦 CAMERON:</p>
+    <p class="story-text" style="color:var(--dino-orange);">
+      "Whoa. Is that a DINOSAUR talking to an AI?!"
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:#ff69b4; background:rgba(255,105,180,0.1);">
+    <p class="speaker-name adrian">🧒 ADRIAN:</p>
+    <p class="story-text" style="color:#ff69b4;">
+      "Is that Alexa? 👀"
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(8)">WHAT HAPPENS NEXT?! ➡️</button>
+</div>
+
+<!-- ===== PAGE 8: DUNNO EXPLAINS AI ===== -->
+<div id="page-8" class="page">
+  <span class="scene-emoji">🦕🤖💡</span>
+  <div class="speech-bubble" style="border-color:var(--dino-green); background:rgba(78,203,71,0.12);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "Ha! Not exactly, Adrian.<br>
+      Alexa is cool — she plays songs and tells you the weather. 🎵☁️<br><br>
+      But this AI is like... Alexa went to SCHOOL.<br>
+      For a million years.<br><br>
+      You can tell it to make a GAME.<br>
+      Or write a story about your pet.<br>
+      Or build a whole website!<br><br>
+      And it just... <span class="highlight" style="color:var(--dino-yellow)">does it.</span> 😏"
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:#ff69b4;">
+    <p class="speaker-name adrian">🧒 ADRIAN:</p>
+    <p class="story-text" style="color:#ff69b4;">
+      "Can it make chicken nuggets?" 🍗
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-green);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "...No Adrian. But I respect the thinking." 🤣
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(9)">QUIZ TIME! 🧠 ➡️</button>
+</div>
+
+<!-- ===== PAGE 9: MINI QUIZ ===== -->
+<div id="page-9" class="page">
+  <span class="scene-emoji">🧠❓🏆</span>
+  <div class="speech-bubble">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "Okay Cameron, quiz time! Don't worry — there's no wrong answer.<br>
+      Well... there IS a wrong answer. But you've got this. 😄"
+    </p>
+  </div>
+  <div class="quiz-box" id="quiz1">
+    <p class="story-text" style="margin-bottom:16px; color:var(--dino-yellow);">
+      ❓ What did Tommy the Turtle teach everyone?
+    </p>
+    <div>
+      <button class="btn btn-choice choice-a" onclick="answerQuiz1('a')">🏆 Being first is everything!</button>
+      <button class="btn btn-choice choice-b" onclick="answerQuiz1('b')">🐢 Finishing is what matters!</button>
+      <button class="btn btn-choice choice-c" onclick="answerQuiz1('c')">🍕 Never skip pizza breaks</button>
+      <button class="btn btn-choice choice-d" onclick="answerQuiz1('d')">🛌 Naps make you faster</button>
+    </div>
+    <div class="answer-reveal" id="quiz1-result"></div>
+  </div>
+  <button class="btn btn-next" id="page9-next" onclick="goToPage(10)">NEXT ➡️</button>
+</div>
+
+<!-- ===== PAGE 10: THE CHALLENGE ===== -->
+<div id="page-10" class="page">
+  <span class="scene-emoji">🦕🎯👦</span>
+  <div class="speech-bubble" style="border-color:var(--dino-green); background:rgba(78,203,71,0.12);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "So here's the deal, Cameron.<br><br>
+      You're 8 years old.<br>
+      You know dinosaurs better than most adults.<br>
+      You've got a little brother who thinks he can out-eat you in nuggets.<br><br>
+      <span class="highlight" style="color:var(--dino-yellow)">That means you have EVERYTHING you need to make an amazing game.</span><br><br>
+      I'm gonna show you how I did it — and then we're gonna make YOUR game together. 🎮"
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-orange);">
+    <p class="speaker-name cameron">👦 CAMERON:</p>
+    <p class="story-text" style="color:var(--dino-orange);">
+      "But... I don't know HOW to make games!"
+    </p>
+  </div>
+  <div class="speech-bubble" style="border-color:var(--dino-green);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+    <p class="story-text dunno">
+      "..."<br><br>
+      <span style="font-size:1.5em">🦕 GOOD. That means your name is DUNNO too.</span><br>
+      Welcome to the club. 😂"
+    </p>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(11)">I'M IN! 🔥 ➡️</button>
+</div>
+
+<!-- ===== PAGE 11: THE MISSION ===== -->
+<div id="page-11" class="page">
+  <span class="scene-emoji">🎮🦕⚡</span>
+  <div class="final-mission">
+    <div class="mission-title">🎯 YOUR MISSION, CAMERON!</div>
+    <div class="mission-item">🦕 <span>You + Dunno Dino + AI = <span style="color:var(--dino-green)">GAME MAKERS!</span></span></div>
+    <div class="mission-item">🐢 <span>Remember Tony: <span style="color:var(--dino-yellow)">START it. FINISH it. Make it better!</span></span></div>
+    <div class="mission-item">👦 <span>Your first game will be YOUR dino game — made with your ideas!</span></div>
+    <div class="mission-item">🧒 <span>Adrian gets to play it <span style="color:#ff69b4">(and test if it's too hard)</span></span></div>
+    <div class="mission-item">🤖 <span>The AI is your helper — it knows <em>how</em>, you know <em>what</em>!</span></div>
+    <div class="mission-item" style="margin-top:12px; font-size:clamp(18px,5vw,28px);">
+      🏁 <span style="color:var(--dino-yellow)">Ready? Let's build something AWESOME!</span>
+    </div>
+  </div>
+  <button class="btn btn-next" onclick="goToPage(12)" style="background: linear-gradient(135deg,var(--dino-purple),#8800bb); box-shadow: 0 6px 0 #550077; font-size:clamp(20px,5vw,32px); margin-top:20px;">
+    🚀 START BUILDING!
+  </button>
+</div>
+
+<!-- ===== PAGE 12: THE GAME TEASER ===== -->
+<div id="page-12" class="page">
+  <span class="scene-emoji">🦕💻🎮</span>
+  <div class="speech-bubble" style="border-color:var(--dino-green); background:rgba(78,203,71,0.12);">
+    <p class="speaker-name dunno">🦕 DUNNO DINO (whispering):</p>
+    <p class="story-text dunno">
+      "Psssst. See this page you're on?<br>
+      THIS page is already a game.<br>
+      You clicked through it. You answered a quiz. You got points!<br><br>
+      <span class="highlight" style="color:var(--dino-yellow)">YOU WERE PLAYING THE WHOLE TIME.</span> 😏<br><br>
+      And guess what? I made this with AI.<br>
+      And now? <span style="color:var(--dino-green); font-size:1.2em;">We're gonna make YOUR version next.</span>"
+    </p>
+  </div>
+  <div class="game-preview">
+    <div class="game-preview-title">🦕 CAMERON'S DINO GAME IDEAS:</div>
+    <p class="story-text" style="color:rgba(255,255,255,0.8); margin-bottom:16px;">
+      What kind of dino game should we build together?<br>
+      Tell Dunno (or the AI)!
+    </p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+      <button class="btn btn-choice choice-a" onclick="selectGame('DINO QUIZ GAME 🦕❓')">🦕 Dino Quiz</button>
+      <button class="btn btn-choice choice-b" onclick="selectGame('DINO ESCAPE GAME 🏃‍♂️💨')">🏃 Dino Escape</button>
+      <button class="btn btn-choice choice-c" onclick="selectGame('DINO COLLECTOR GAME 🦴')">🦴 Dino Collector</button>
+      <button class="btn btn-choice choice-d" onclick="selectGame('DINO VS METEOR GAME ☄️')">☄️ Dino vs Meteor</button>
+    </div>
+    <div id="gameChoice" style="display:none; margin-top:20px; font-family:'Fredoka One',cursive; font-size:clamp(20px,5vw,30px); color:var(--dino-yellow);">
+      GREAT CHOICE! 🔥<br>
+      <span id="gameName" style="color:var(--dino-green);"></span>
+    </div>
+  </div>
+  <button class="btn btn-next" id="page12-next" onclick="goToPage(13)">LET'S GO! 🚀</button>
+</div>
+
+<!-- ===== PAGE 13: THE ENDING ===== -->
+<div id="page-13" class="page" id="ending">
+  <span class="scene-emoji">🦕🐢👦🧒🤖</span>
+  <div class="speech-bubble" style="border-color:var(--dino-yellow); background:rgba(255,225,53,0.1);">
+    <p class="speaker-name" style="color:var(--dino-yellow); font-size:clamp(16px,4vw,24px);">⭐ THE END... AND THE BEGINNING! ⭐</p>
+    <p class="story-text">
+      Dunno Dino started knowing nothing.<br>
+      Tommy the Turtle showed that finishing beats quitting every time.<br>
+      Tony the Turtle built an empire — one slow, steady step at a time.<br><br>
+      <span class="highlight" style="color:var(--dino-orange)">Cameron</span> and <span class="highlight" style="color:#ff69b4">Adrian</span>?<br><br>
+      They're just getting <span class="highlight" style="color:var(--dino-green)">STARTED.</span> 🦕🔥
+    </p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; max-width:640px;">
+    <div class="speech-bubble" style="border-color:var(--dino-green);">
+      <p class="speaker-name dunno">🦕 DUNNO DINO:</p>
+      <p class="story-text dunno">
+        "Your score: <span id="finalScore" style="color:var(--dino-yellow); font-size:1.5em;">0</span> stars! ⭐<br><br>
+        Now go tell your AI what game YOU want to build.<br>
+        Don't know where to start? <span class="highlight" style="color:var(--dino-yellow)">That's literally my name.</span> Just start. 😄"
+      </p>
+    </div>
+  </div>
+
+  <button class="btn" style="background:linear-gradient(135deg,var(--dino-green),#27c74a); color:white; box-shadow: 0 6px 0 var(--dino-dark); font-size:clamp(18px,5vw,28px); margin-top:10px;" onclick="celebrate()">
+    🎉 CELEBRATE! 🎉
+  </button>
+  <button class="btn" style="background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.3); color:white; font-size:18px; margin-top:8px;" onclick="goToPage(1)">
+    🔄 Play Again!
+  </button>
+</div>
+
+<script>
+  let currentPage = 0;
+  let score = 0;
+  const totalPages = 13;
+
+  function updateUI() {
+    document.getElementById('progressBar').style.width = ((currentPage / totalPages) * 100) + '%';
+    document.getElementById('scoreBadge').textContent = '⭐ ' + score;
+  }
+
+  function goToPage(num) {
+    // hide all
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const page = document.getElementById(num === 0 ? 'title-screen' : 'page-' + num);
+    if (page) {
+      page.classList.add('active');
+      page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo(0, 0);
+    }
+    currentPage = num;
+    score += 5; // earn points for progressing
+    updateUI();
+
+    if (num === 3) {
+      // reset racers
+      const rabbit = document.getElementById('rabbit');
+      const turtle = document.getElementById('turtle');
+      if (rabbit) rabbit.style.cssText = 'left:8%; position:absolute; font-size:30px; top:50%; transform:translateY(-50%);';
+      if (turtle) turtle.style.cssText = 'left:5%; position:absolute; font-size:30px; top:50%; transform:translateY(-50%);';
+    }
+    if (num === 13) {
+      document.getElementById('finalScore').textContent = score;
+    }
+  }
+
+  function startRace() {
+    score += 10;
+    updateUI();
+    const rabbit = document.getElementById('rabbit');
+    const turtle = document.getElementById('turtle');
+    if (rabbit) rabbit.classList.add('fast');
+    if (turtle) turtle.classList.add('slow');
+    const raceBtn = document.getElementById('raceBtn');
+    const skipBtn = document.getElementById('skipRaceBtn');
+    if (raceBtn) raceBtn.style.display = 'none';
+    if (skipBtn) skipBtn.style.display = 'inline-block';
+    setTimeout(() => { goToPage(4); }, 3800);
+  }
+
+  function answerQuiz1(choice) {
+    const result = document.getElementById('quiz1-result');
+    result.style.display = 'block';
+    const nextBtn = document.getElementById('page9-next');
+    
+    if (choice === 'b') {
+      result.innerHTML = '🎉 YES! <span style="color:#4ecb47; font-size:1.3em">PERFECT!</span> Finishing is everything!<br>+20 stars for you! ⭐⭐';
+      result.style.color = '#4ecb47';
+      score += 20;
+    } else if (choice === 'c') {
+      result.innerHTML = '🍕 Ha! Pizza is important but... Tommy would disagree.<br>Try again? Or just click next — Dunno won\'t judge you. 😂';
+      result.style.color = '#ff8c00';
+      score += 5;
+    } else if (choice === 'd') {
+      result.innerHTML = '😂 Naps ARE important! But the answer is finishing! +5 for creativity!';
+      result.style.color = '#bf00ff';
+      score += 5;
+    } else {
+      result.innerHTML = '😬 Hmm... the rabbit thought that too! Remember what happened to him? Try option B!';
+      result.style.color = '#ff4136';
+    }
+    updateUI();
+    
+    // Disable buttons after any answer
+    document.querySelectorAll('#quiz1 .btn-choice').forEach(b => {
+      b.style.opacity = '0.5';
+      b.style.pointerEvents = 'none';
+    });
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function selectGame(name) {
+    document.getElementById('gameChoice').style.display = 'block';
+    document.getElementById('gameName').textContent = name;
+    document.getElementById('page12-next').style.display = 'inline-block';
+    score += 15;
+    updateUI();
+    // Disable other choices
+    document.querySelectorAll('#page-12 .btn-choice').forEach(b => {
+      b.style.opacity = '0.5';
+      b.style.pointerEvents = 'none';
+    });
+  }
+
+  const confettiColors = ['#4ecb47','#ffe135','#ff8c00','#ff4136','#00aaff','#bf00ff','#ff69b4','#50c878'];
+  
+  function celebrate() {
+    score += 50;
+    updateUI();
+    // Fireworks
+    const fireworks = ['🎆','🎇','✨','🌟','⭐','🦕','🐢','🎉','🎊','🏆','🔥'];
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.textContent = fireworks[Math.floor(Math.random() * fireworks.length)];
+        fw.style.left = (Math.random() * 90) + '%';
+        fw.style.bottom = '10%';
+        fw.style.animationDuration = (1 + Math.random()) + 's';
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 2500);
+      }, i * 120);
+    }
+
+    // Confetti
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.top = '-20px';
+        c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        c.style.animationDelay = Math.random() * 0.5 + 's';
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        c.style.width = (8 + Math.random() * 10) + 'px';
+        c.style.height = (8 + Math.random() * 10) + 'px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 50);
+    }
+  }
+
+  // Init
+  updateUI();
+</script>
+</body>
+</html>
